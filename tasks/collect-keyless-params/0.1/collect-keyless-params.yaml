@@ -88,7 +88,7 @@ spec:
 
   steps:
     - name: collect-signing-params
-      image: quay.io/conforma/cli:latest@sha256:ce0ce964279a9efbab6eba9344c0308d63455f94866b861725d8ef116c6bcadb
+      image: quay.io/conforma/cli:latest@sha256:0d51b2d890b6c5cfd85447716868705b4ba3d5c5c3306e8a3efb516e0f0febd1
       imagePullPolicy: IfNotPresent
 
       computeResources:
