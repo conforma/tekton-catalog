@@ -326,7 +326,7 @@ spec:
           value: /mnt/trusted-ca/ca-bundle.crt
 
     - name: initialize-tuf
-      image: quay.io/conforma/cli:latest@sha256:ce0ce964279a9efbab6eba9344c0308d63455f94866b861725d8ef116c6bcadb
+      image: quay.io/conforma/cli:latest@sha256:0d51b2d890b6c5cfd85447716868705b4ba3d5c5c3306e8a3efb516e0f0febd1
       imagePullPolicy: IfNotPresent
       script: |-
         set -euo pipefail
@@ -355,7 +355,7 @@ spec:
           value: $(params.SINGLE_COMPONENT_CUSTOM_RESOURCE_NS)
         - name: SNAPSHOT_PATH
           value: $(params.HOMEDIR)/snapshot.json
-      image: quay.io/conforma/cli:latest@sha256:ce0ce964279a9efbab6eba9344c0308d63455f94866b861725d8ef116c6bcadb
+      image: quay.io/conforma/cli:latest@sha256:0d51b2d890b6c5cfd85447716868705b4ba3d5c5c3306e8a3efb516e0f0febd1
       imagePullPolicy: IfNotPresent
       onError: continue # progress even if the step fails so we can see the debug logs
       command: [reduce-snapshot.sh]
@@ -366,7 +366,7 @@ spec:
           value: $(params.POLICY_CONFIGURATION)
         - name: POLICY_BUNDLE_DIGEST
           value: $(params.POLICY_BUNDLE_DIGEST)
-      image: quay.io/conforma/cli:latest@sha256:ce0ce964279a9efbab6eba9344c0308d63455f94866b861725d8ef116c6bcadb
+      image: quay.io/conforma/cli:latest@sha256:0d51b2d890b6c5cfd85447716868705b4ba3d5c5c3306e8a3efb516e0f0febd1
       imagePullPolicy: IfNotPresent
       onError: continue
       command: [pin-konflux-policy-bundle.sh]
@@ -376,7 +376,7 @@ spec:
         - input: "$(params.COLLECTOR_DATA)"
           operator: notin
           values: [""]
-      image: quay.io/conforma/cli:latest@sha256:ce0ce964279a9efbab6eba9344c0308d63455f94866b861725d8ef116c6bcadb
+      image: quay.io/conforma/cli:latest@sha256:0d51b2d890b6c5cfd85447716868705b4ba3d5c5c3306e8a3efb516e0f0febd1
       imagePullPolicy: IfNotPresent
       env:
         - name: POLICY_CONFIGURATION
@@ -402,7 +402,7 @@ spec:
           --data-file "${COLLECTOR_DATA}" --data-key collector_data
 
     - name: validate
-      image: quay.io/conforma/cli:latest@sha256:ce0ce964279a9efbab6eba9344c0308d63455f94866b861725d8ef116c6bcadb
+      image: quay.io/conforma/cli:latest@sha256:0d51b2d890b6c5cfd85447716868705b4ba3d5c5c3306e8a3efb516e0f0febd1
       imagePullPolicy: IfNotPresent
       onError: continue # progress even if the step fails so we can see the debug logs
       script: |
@@ -609,7 +609,7 @@ spec:
           memory: 2Gi
 
     - name: report-json
-      image: quay.io/conforma/cli:latest@sha256:ce0ce964279a9efbab6eba9344c0308d63455f94866b861725d8ef116c6bcadb
+      image: quay.io/conforma/cli:latest@sha256:0d51b2d890b6c5cfd85447716868705b4ba3d5c5c3306e8a3efb516e0f0febd1
       imagePullPolicy: IfNotPresent
       onError: continue  # progress even if the step fails so we can see the debug logs
       command: [sh, -c]
@@ -626,7 +626,7 @@ spec:
         - "jq . \"${HOMEDIR}/report-json.json\" | awk '{gsub(/^ +/, \"\"); acc += length; if (acc >= 8000) { printf \"\\n\"; acc=length } printf $0 }'"
 
     - name: summary
-      image: quay.io/conforma/cli:latest@sha256:ce0ce964279a9efbab6eba9344c0308d63455f94866b861725d8ef116c6bcadb
+      image: quay.io/conforma/cli:latest@sha256:0d51b2d890b6c5cfd85447716868705b4ba3d5c5c3306e8a3efb516e0f0febd1
       imagePullPolicy: IfNotPresent
       onError: continue  # progress even if the step fails so we can see the debug logs
       command: [jq]
@@ -635,14 +635,14 @@ spec:
         - "$(results.TEST_OUTPUT.path)"
 
     - name: version
-      image: quay.io/conforma/cli:latest@sha256:ce0ce964279a9efbab6eba9344c0308d63455f94866b861725d8ef116c6bcadb
+      image: quay.io/conforma/cli:latest@sha256:0d51b2d890b6c5cfd85447716868705b4ba3d5c5c3306e8a3efb516e0f0febd1
       imagePullPolicy: IfNotPresent
       command: [ec]
       args:
         - version
 
     - name: show-config
-      image: quay.io/conforma/cli:latest@sha256:ce0ce964279a9efbab6eba9344c0308d63455f94866b861725d8ef116c6bcadb
+      image: quay.io/conforma/cli:latest@sha256:0d51b2d890b6c5cfd85447716868705b4ba3d5c5c3306e8a3efb516e0f0febd1
       imagePullPolicy: IfNotPresent
       command: [jq]
       args:
@@ -650,7 +650,7 @@ spec:
         - "$(params.HOMEDIR)/report-json.json"
 
     - name: detailed-report
-      image: quay.io/conforma/cli:latest@sha256:ce0ce964279a9efbab6eba9344c0308d63455f94866b861725d8ef116c6bcadb
+      image: quay.io/conforma/cli:latest@sha256:0d51b2d890b6c5cfd85447716868705b4ba3d5c5c3306e8a3efb516e0f0febd1
       imagePullPolicy: IfNotPresent
       onError: continue
       command: ["cat"]
@@ -658,7 +658,7 @@ spec:
         - "$(params.HOMEDIR)/text-report.txt"
 
     - name: assert
-      image: quay.io/conforma/cli:latest@sha256:ce0ce964279a9efbab6eba9344c0308d63455f94866b861725d8ef116c6bcadb
+      image: quay.io/conforma/cli:latest@sha256:0d51b2d890b6c5cfd85447716868705b4ba3d5c5c3306e8a3efb516e0f0febd1
       imagePullPolicy: IfNotPresent
       command: [jq]
       args:
