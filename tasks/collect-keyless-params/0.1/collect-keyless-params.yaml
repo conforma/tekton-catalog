@@ -70,7 +70,7 @@ spec:
           value: $(params.configMapNamespace)
         - name: configMapName
           value: $(params.configMapName)
-      image: quay.io/conforma/cli@sha256:41c5359d57538974800cdffa48cd0ca6e654325e8a8cf2f7c4ad57487bb8f035
+      image: quay.io/conforma/cli@sha256:0d51b2d890b6c5cfd85447716868705b4ba3d5c5c3306e8a3efb516e0f0febd1
       imagePullPolicy: IfNotPresent
       name: collect-signing-params
       script: |
